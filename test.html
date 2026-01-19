@@ -1,0 +1,234 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block title %}Home - Raja Rajeswari Enterprises{% endblock %}
+
+{% block content %}
+<style>
+/* Banner CSS - YOUR exact design */
+.banner-container {
+    width: 100%; max-width: 1200px; height: 550px; margin: 40px auto;
+    overflow: hidden; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    position: relative; background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+.banner-slider {
+    display: flex; width: 300%; height: 100%; transition: transform 0.5s ease-in-out;
+}
+.slide {
+    width: 33.333%; height: 100%; position: relative; overflow: hidden;
+}
+.slide img {
+    width: 1200px; height: 550px; object-fit: cover; display: block;
+}
+.slide-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: white;
+    padding: 40px 30px; transform: translateY(100%); transition: transform 0.4s ease;
+}
+.slide:hover .slide-overlay { transform: translateY(0); }
+.slide-title {
+    font-size: 2.5rem; font-weight: bold; margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+.slide-description {
+    font-size: 1.3rem; opacity: 0.95; line-height: 1.5;
+}
+.banner-dots {
+    position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px; z-index: 20;
+}
+.dot {
+    width: 15px; height: 15px; border-radius: 50%; background: rgba(255,255,255,0.6);
+    cursor: pointer; transition: all 0.3s; border: 2px solid rgba(255,255,255,0.3);
+}
+.dot.active {
+    background: #f1c40f; transform: scale(1.3); box-shadow: 0 0 10px rgba(241,196,15,0.8);
+}
+.banner-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.25); border: none; color: white;
+    font-size: 28px; font-weight: bold; width: 60px; height: 60px;
+    border-radius: 50%; cursor: pointer; transition: all 0.3s; z-index: 20;
+    backdrop-filter: blur(10px);
+}
+.banner-nav:hover {
+    background: rgba(255,255,255,0.4); transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+.prev { left: 25px; } .next { right: 25px; }
+
+/* Summary Section */
+.summary-section {
+    background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%); padding: 80px 0;
+}
+.summary-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.summary-content {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.summary-image {
+    border-radius: 25px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    height: 450px;
+}
+.summary-image img {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;
+}
+.summary-image:hover img { transform: scale(1.05); }
+.summary-text h2 {
+    font-size: 3rem; font-weight: 700; color: #166534; margin-bottom: 25px; line-height: 1.2;
+}
+.summary-text .highlight { color: #22c55e; font-weight: 800; }
+.summary-text p {
+    font-size: 1.25rem; color: #4b5563; line-height: 1.8; margin-bottom: 30px;
+}
+.summary-features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; margin-top: 40px;
+}
+.feature-item {
+    background: white; padding: 30px; border-radius: 20px; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.4s;
+    border-top: 4px solid #22c55e;
+}
+.feature-item:hover {
+    transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+.feature-icon {
+    width: 70px; height: 70px; background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 2rem; color: white;
+}
+.cta-button {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none;
+    padding: 18px 40px; font-size: 1.2rem; font-weight: 700; border-radius: 50px;
+    cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 30px rgba(245,158,11,0.4);
+    text-decoration: none; display: inline-block; margin-top: 20px;
+}
+.cta-button:hover {
+    transform: translateY(-3px); box-shadow: 0 15px 40px rgba(245,158,11,0.6); color: white;
+}
+@media (max-width: 992px) {
+    .summary-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .summary-text h2 { font-size: 2.5rem; }
+}
+@media (max-width: 768px) {
+    .banner-container { height: 350px; margin: 20px auto; }
+    .slide-overlay { padding: 25px 20px; }
+    .slide-title { font-size: 1.8rem; }
+    .slide-description { font-size: 1.1rem; }
+    .summary-text h2 { font-size: 2rem; }
+    .summary-text p { font-size: 1.1rem; }
+}
+</style>
+
+<!-- YOUR Banner Slider -->
+<div class="banner-container">
+    <div class="banner-slider" id="slider">
+        <div class="slide">
+            <img src="{% static 'myapp/images/owner_img.jpg' %}" alt="Raja Rajeswari Enterprises">
+            <div class="slide-overlay">
+                <div class="slide-title">Raja Rajeswari Enterprises</div>
+                <div class="slide-description">RUM Herbal Products Distributor<br>1st Main Road Illam Plot No.23<br>Puducherry 605007 | 92865183</div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="{% static 'myapp/images/product_img.jpg' %}" alt="RUM Herbal">
+            <div class="slide-overlay">
+                <div class="slide-title">Authentic RUM Herbal</div>
+                <div class="slide-description">100% Natural Herbal Medicines for Health & Wellness<br>Trusted Quality Products</div>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="{% static 'myapp/images/hero3.jpg' %}" alt="Trusted Distributor">
+            <div class="slide-overlay">
+                <div class="slide-title">Trusted Distributor</div>
+                <div class="slide-description">Serving Puducherry with Genuine Herbal Solutions<br>Fast Delivery • Expert Advice</div>
+            </div>
+        </div>
+    </div>
+    <button class="banner-nav prev" onclick="changeSlide(-1)">❮</button>
+    <button class="banner-nav next" onclick="changeSlide(1)">❯</button>
+    <div class="banner-dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+</div>
+
+<!-- Summary Section -->
+<section class="summary-section">
+    <div class="summary-container">
+        <div class="summary-content">
+            <div class="summary-image">
+                <img src="{% static 'myapp/images/enterprise.jpg' %}" alt="Enterprise">
+            </div>
+            <div class="summary-text">
+                <h2>Welcome to <span class="highlight">Raja Rajeswari Enterprises</span></h2>
+                <p>
+                    Proud <strong>No.1 Distributor of RUM Herbal Products</strong> in Puducherry. 
+                    Located at 1st Main Road Illam, Plot No.23, we bring you 
+                    <strong>100% authentic natural herbal medicines</strong> for health and wellness.
+                </p>
+                <p>
+                    Years of experience serving Puducherry customers with <strong>genuine quality</strong>, 
+                    fast delivery, and expert herbal advice. Liver tonics, immunity boosters, pain relief - 
+                    all authentic RUM products at your trusted local distributor.
+                </p>
+                <div class="summary-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <h4>100% Authentic</h4>
+                        <p>Genuine RUM Herbal Products</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🚚</div>
+                        <h4>Fast Delivery</h4>
+                        <p>Same day Puducherry</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📞</div>
+                        <h4>24/7 Support</h4>
+                        <p>WhatsApp: 92865183</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/9192865183?text=Hi! Need RUM Herbal info" class="cta-button" target="_blank">
+                    Shop Now →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- YOUR JavaScript -->
+<script>
+let currentIndex = 0;
+let autoSlideInterval;
+const slider = document.getElementById('slider');
+const dots = document.querySelectorAll('.dot');
+
+function updateSlider() {
+    slider.style.transform = `translateX(-${currentIndex * 33.333}%)`;
+    dots.forEach((dot, index) => dot.classList.toggle('active', index === currentIndex));
+}
+
+function changeSlide(direction) {
+    currentIndex += direction;
+    if (currentIndex >= 3) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = 2;
+    updateSlider();
+}
+
+function currentSlide(n) {
+    currentIndex = n - 1;
+    updateSlider();
+}
+
+function autoSlide() { changeSlide(1); }
+
+autoSlideInterval = setInterval(autoSlide, 2000);
+
+document.querySelector('.banner-container').addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+document.querySelector('.banner-container').addEventListener('mouseleave', () => {
+    autoSlideInterval = setInterval(autoSlide, 2000);
+});
+</script>
+{% endblock %}
